@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTO.CATÁLOGO</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="cat-header">
+    <div class="cat-header-top">
+      <div class="cat-logo">AUTO<span>.</span>CATÁLOGO</div>
+      <div class="cat-header-actions">
+        <span class="cat-count" id="cat-count"></span>
+        <button class="add-btn" onclick="abrirModal()">+ Novo carro</button>
+      </div>
+    </div>
+    <div class="cat-search-bar">
+      <input type="text" id="search-input" placeholder="Buscar por marca ou modelo..." oninput="filtrar()">
+      <select id="sort-sel" onchange="filtrar()">
+        <option value="id">Por ID</option>
+        <option value="ano_desc">Mais novos</option>
+        <option value="ano_asc">Mais antigos</option>
+        <option value="cv_desc">Maior potência</option>
+        <option value="cv_asc">Menor potência</option>
+        <option value="marca">Marca A–Z</option>
+      </select>
+    </div>
+  </header>
+
+  <main id="cat-content">
+    <p class="cat-loading">Carregando...</p>
+  </main>
+
+  <!-- MODAL ADICIONAR -->
+  <div class="modal-bg" id="modal-bg">
+    <div class="modal">
+      <button class="modal-close" onclick="fecharModal()">✕</button>
+      <h3 id="modal-titulo">Novo carro</h3>
+
+      <div class="field-group">
+        <div class="field">
+          <label>Marca</label>
+          <input id="f-marca" placeholder="Ferrari">
+        </div>
+        <div class="field">
+          <label>Modelo</label>
+          <input id="f-modelo" placeholder="F8 Tributo">
+        </div>
+        <div class="field">
+          <label>Ano</label>
+          <input id="f-ano" type="number" placeholder="2023">
+        </div>
+        <div class="field">
+          <label>Potência (cv)</label>
+          <input id="f-cv" type="number" placeholder="720">
+        </div>
+      </div>
+
+      <!-- Upload de imagem -->
+      <div class="field upload-area" id="upload-area" onclick="document.getElementById('f-imagem').click()">
+        <input type="file" id="f-imagem" accept="image/*" style="display:none" onchange="previewImagem(this)">
+        <div id="upload-placeholder">
+          <span class="upload-icon">📷</span>
+          <span>Clique para adicionar foto do carro</span>
+          <small>PNG, JPG, WEBP — até 16 MB</small>
+        </div>
+        <img id="img-preview" style="display:none" alt="Preview">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel-m" onclick="fecharModal()">Cancelar</button>
+        <button class="btn-confirm" id="btn-confirm-txt" onclick="salvarCarro()">Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL IMAGEM AMPLIADA -->
+  <div class="modal-bg" id="modal-img-bg" onclick="fecharImagem()">
+    <div class="modal-img-wrap" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="fecharImagem()">✕</button>
+      <img id="modal-img-full" alt="Foto do carro">
+      <div class="modal-img-info" id="modal-img-info"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
